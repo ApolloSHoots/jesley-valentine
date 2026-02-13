@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Jesley ❤️🐧</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    color: white;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+#content {
+    max-width: 700px;
+    padding: 20px;
+    z-index: 10;
+}
+
+button {
+    padding: 12px 24px;
+    font-size: 20px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    background: #444;
+    color: white;
+    position: absolute;
+}
+
+.penguin {
+    position: fixed;
+    top: -50px;
+    font-size: 30px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.fade {
+    animation: fadeIn 2s ease;
+}
+
+/* CINEMATIC ZOOM */
+@keyframes cinematicZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.04); }
+}
+
+.zoom {
+    animation: cinematicZoom 3s ease forwards;
+}
+</style>
+</head>
+
+<body>
+
+<div id="content"></div>
+
+<script>
+const scenes = [
+`<h1 class="fade">Hello Jesley ❤️</h1>`,
+
+`<p class="fade">Two years ago…</p>
+ <p class="fade">I had no idea how much you would change my life.</p>`,
+
+`<p class="fade">One year ago, we celebrated our first Valentine’s together.</p>
+ <p class="fade">Now… this is our second.</p>`,
+
+`<p class="fade">Through laughter, struggle, and everything in between…</p>
+ <h2 class="fade">I choose you.</h2>`,
+
+`<p class="fade">Every day for the rest of my life.</p>
+ <p class="fade">Every version of the future.</p>`,
+
+`<h2 class="fade">And now I have one important question… 🐧</h2>`
+];
+
+let step = 0;
+
+function nextScene() {
+    if (step < scenes.length) {
+        document.getElementById("content").innerHTML =
+            `<div class="zoom">${scenes[step]}</div>`;
+        step++;
+        setTimeout(nextScene, 3000);
+    } else {
+        showQuestion();
+    }
+}
+
+function showQuestion() {
+    document.getElementById("content").innerHTML = `
+        <h1>Will you be my Valentine? ❤️</h1>
+        <button id="yesBtn" onclick="yes()">Yes 💕</button>
+        <button id="noBtn" onmouseover="moveButton()">No 🙃</button>
+    `;
+}
+
+function moveButton() {
+    const noBtn = document.getElementById("noBtn");
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function yes() {
+    document.getElementById("content").innerHTML = `
+        <div class="zoom">
+            <h1 class="fade">You chose correctly 🐧❤️</h1>
+            <h2 class="fade">I choose us. Every time.</h2>
+            <p class="fade">Happy Second Valentine’s, Jesley 💕</p>
+        </div>
+    `;
+    startPenguinRain();
+}
+
+function startPenguinRain() {
+    setInterval(() => {
+        let p = document.createElement("div");
+        p.className = "penguin";
+        p.innerHTML = "🐧";
+        p.style.left = Math.random() * window.innerWidth + "px";
+        p.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 7000);
+    }, 200);
+}
+
+nextScene();
+</script>
+
+</body>
+</html>
